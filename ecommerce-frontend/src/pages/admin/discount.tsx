@@ -1,13 +1,11 @@
 import { ReactElement, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { FaPlus } from "react-icons/fa6";
-import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { Column } from "react-table";
 import AdminSidebar from "../../components/admin/AdminSidebar";
 import TableHOC from "../../components/admin/TableHOC";
 import { Skeleton } from "../../components/loader";
-import { RootState } from "../../redux/store";
 import { useAllCouponQuery } from "../../redux/api/paymentApi";
 
 interface DataType {
@@ -38,9 +36,7 @@ const columns: Column<DataType>[] = [
 ];
 
 const Discount = () => {
-  const { user } = useSelector((state: RootState) => state.userReducer);
-
-  const { data,isError,isLoading,error } = useAllCouponQuery(user?._id);
+  const { data, isError, isLoading, error } = useAllCouponQuery(undefined);
   if (isError) {
     toast.error(error as string);
   }

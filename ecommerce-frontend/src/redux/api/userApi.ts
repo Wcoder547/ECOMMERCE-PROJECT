@@ -2,6 +2,7 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { messageResponse, UserResponse } from "../../types/api-types";
 import { User } from "../../types/types";
 import axios from "axios";
+import { prepareAuthHeaders } from "../../utils/auth";
 
 // Define missing types here (or import from api-types)
 export type DeleteUserRequest = {
@@ -18,6 +19,7 @@ export const userApi = createApi({
   reducerPath: "userApi",
   baseQuery: fetchBaseQuery({
     baseUrl: `${import.meta.env.VITE_SERVER}/api/v1/user/`,
+    prepareHeaders: prepareAuthHeaders,
   }),
   tagTypes: ["users"],
   endpoints: (builder) => ({

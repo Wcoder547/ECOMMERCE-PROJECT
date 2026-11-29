@@ -1,4 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { prepareAuthHeaders } from "../../utils/auth";
 import {
   AllReviewsResponse,
   categoriesResponse,
@@ -19,6 +20,7 @@ export const productApi = createApi({
   reducerPath: "productApi",
   baseQuery: fetchBaseQuery({
     baseUrl: `${import.meta.env.VITE_SERVER}/api/v1/product/`,
+    prepareHeaders: prepareAuthHeaders,
   }),
   tagTypes: ["product"],
   endpoints: (builder) => ({

@@ -1,13 +1,10 @@
 import { FormEvent, useState } from "react";
 import toast from "react-hot-toast";
-import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import AdminSidebar from "../../../components/admin/AdminSidebar";
-import { RootState } from "../../../redux/store";
 import { useNewCouponMutation } from "../../../redux/api/paymentApi";
 
 const NewDiscount = () => {
-  const { user } = useSelector((state: RootState) => state.userReducer);
   const navigate = useNavigate();
 
   const [btnLoading, setBtnLoading] = useState<boolean>(false);
@@ -22,7 +19,6 @@ const NewDiscount = () => {
 
     try {
       const res = await createCoupon({
-        id: user?._id,
         body: { code, amount },
       }).unwrap();
 

@@ -5,15 +5,16 @@ import {
   getLineStats,
   getPieStats
 } from "../controllers/stats.controller.js";
+import { AdminOnly } from "../middlewares/auth.middleware.js";
 const app = express.Router();
 
 //Stats - /api/v1/dashboard/stats
-app.get("/stats", getDashboardStats);
+app.get("/stats", AdminOnly, getDashboardStats);
 //Stats - /api/v1/dashboard/pie
-app.get("/pie", getPieStats);
+app.get("/pie", AdminOnly, getPieStats);
 //Stats - /api/v1/dashboard/bar
-app.get("/bar", getBarStats);
+app.get("/bar", AdminOnly, getBarStats);
 //Stats - /api/v1/dashboard/line
-app.get("/line", getLineStats);
+app.get("/line", AdminOnly, getLineStats);
 
 export default app;
