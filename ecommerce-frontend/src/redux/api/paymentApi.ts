@@ -1,10 +1,12 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { prepareAuthHeaders } from "../../utils/auth";
 
 
 export const paymentApi = createApi({
   reducerPath: "paymentApi",
   baseQuery: fetchBaseQuery({
     baseUrl: `${import.meta.env.VITE_SERVER}/api/v1/payment/`,
+    prepareHeaders: prepareAuthHeaders,
   }),
   endpoints: (builder) => ({
     // create payment intent
@@ -18,8 +20,8 @@ export const paymentApi = createApi({
 
     // create new coupon
    newCoupon: builder.mutation({
-  query: ({id,body}) => ({
-    url: `coupon/new?id=${id}`,
+  query: ({body}) => ({
+    url: "coupon/new",
     method: "POST",
     body,
   }),
@@ -33,7 +35,7 @@ export const paymentApi = createApi({
 
     // get all coupons
     allCoupon: builder.query({
-      query: (id) => `coupon/all?id=${id}`,
+      query: () => "coupon/all",
       keepUnusedDataFor: 0,
     }),
     //get-coupon

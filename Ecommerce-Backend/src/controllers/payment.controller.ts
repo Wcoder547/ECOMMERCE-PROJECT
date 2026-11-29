@@ -36,6 +36,9 @@ export const newCoupon = TryCatch(async (req, res, next) => {
       new ErrorHandler("Please Enter both Coupon and amount fields", 400)
     );
   }
+  if (!Number.isFinite(Number(amount)) || Number(amount) <= 0 || Number(amount) > 100) {
+    return next(new ErrorHandler("Coupon amount must be between 1 and 100", 400));
+  }
   const existingCoupon = await Coupon.findOne({ code });
   if (existingCoupon) {
     return next(
@@ -64,6 +67,9 @@ export const updateCoupon = TryCatch(async (req, res, next) => {
     return next(
       new ErrorHandler("Please provide atleast Coupon code or amount", 400)
     );
+  }
+  if (!Number.isFinite(Number(amount)) || Number(amount) <= 0 || Number(amount) > 100) {
+    return next(new ErrorHandler("Coupon amount must be between 1 and 100", 400));
   }
 
   const coupon = await Coupon.findById(id);

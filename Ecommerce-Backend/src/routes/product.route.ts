@@ -17,7 +17,7 @@ import { AdminOnly } from "../middlewares/auth.middleware.js";
 const app = express.Router();
 
 //New-products - api/v1/product/new
-app.post("/new", multipleUpload, newProduct);
+app.post("/new", AdminOnly, multipleUpload, newProduct);
 //New-products - api/v1/product/new
 app.get("/all/", getAllProducts);
 
@@ -28,7 +28,7 @@ app.get("/latest", getLatestProduct);
 app.get("/categories", getCategories);
 
 //to get all products/admin - api/v1/product/products
-app.get("/admin-products", getAdminProducts);
+app.get("/admin-products", AdminOnly, getAdminProducts);
 
 app
   .route("/:id")

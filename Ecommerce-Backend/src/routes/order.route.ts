@@ -18,6 +18,10 @@ app.get("/myorders", myOrders);
 //route - api/v1/order/All
 app.get("/All", AdminOnly, allOrders);
 //route - api/v1/order/78364dh
-app.route("/:id").get(getSingleOrder).put(processOrder).delete(deleteOrder);
+app
+  .route("/:id")
+  .get(getSingleOrder)
+  .put(AdminOnly, processOrder)
+  .delete(AdminOnly, deleteOrder);
 
 export default app;
